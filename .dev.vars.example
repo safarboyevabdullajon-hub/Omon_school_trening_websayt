@@ -1,0 +1,8 @@
+# Lokal `wrangler dev` uchun maxfiylar. Nusxa oling: .dev.vars (gitignore'da).
+# Qiymatlarni bu faylga YOZMANG. Productionda: npx wrangler secret put <NOM>
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+ANTHROPIC_API_KEY=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+IMPORT_TOKEN=

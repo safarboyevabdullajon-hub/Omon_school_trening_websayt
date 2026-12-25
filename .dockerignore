@@ -1,0 +1,16 @@
+# Docker build kontekstiga tushmasligi kerak bo'lgan narsalar.
+# Dockerfile kerakli fayllarni nomma-nom ko'chiradi; bu fayl ikkinchi himoya qatlami:
+# kelajakda kimdir "COPY . ." yozsa ham baza (parol xeshlari), yuklangan fayllar va .env image'ga kirmaydi.
+data/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+node_modules/
+tests/
+.git
+.test-tmp/
+.local-data/

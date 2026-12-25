@@ -1,0 +1,42 @@
+// Cloudflare Workers sozlamasi (012-cloudflare-kochirish).
+// Bu yerda faqat ochiq qiymatlar. Maxfiylar `wrangler secret put` bilan
+// (contracts/cloudflare-env.md), lokalda esa `.dev.vars` (gitignore'da).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "omonschool-trening",
+  "main": "cf/worker.mjs",
+  "compatibility_date": "2026-10-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Faqat subdomen: asosiy omonschool.uz Worker'iga tegilmaydi (FR-001).
+  "routes": [{"pattern": "trening.omonschool.uz", "custom_domain": true}],
+  "send_metrics": false,
+  "durable_objects": {
+    "bindings": [{"name": "APP", "class_name": "TrainingApp"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["TrainingApp"]}],
+  "r2_buckets": [{"binding": "UPLOADS", "bucket_name": "omonschool-trening-uploads"}],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/files/*"],
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {"enabled": true},
+  "vars": {
+    "NODE_ENV": "production",
+    "PUBLIC_ORIGIN": "https://trening.omonschool.uz",
+    "TRUST_PROXY": "1",
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    "COOKIE_SECURE": "1",
+    "TELEGRAM_BOT_USERNAME": "OmonschooltasdiqlashBot",
+    "AI_MODEL": "claude-opus-5-5",
+    "AI_DAILY_LIMIT": "100",
+    "MAX_VIDEO_MB": "100",
+    "MAX_MATERIAL_VIDEO_MB": "100",
+    "MAX_AUDIO_MB": "50",
+    "MAX_IMAGE_MB": "15",
+    "MAX_DOCUMENT_MB": "100"
+  }
+}

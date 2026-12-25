@@ -1,0 +1,13 @@
+// Kitoblarni R2'dan tez beradigan Worker (cf/files-worker.mjs). Saytning o'zi Ahost'da qoladi.
+// O'rnatish: npx wrangler deploy -c wrangler.files.jsonc   O'chirish: Cloudflare → Workers Routes'dan yo'lni olib tashlash
+// Yo'lda "fail open" (request_limit_fail_open) yoqilgan: kunlik bepul limit tugasa so'rov to'g'ridan serverga ketadi.
+// Bu sozlama shu faylga yozilmaydi: qayta o'rnatgandan keyin Cloudflare'da hali yoqilganini tekshiring.
+{
+  "name": "omonschool-trening-files",
+  "main": "cf/files-worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "trening.omonschool.uz/api/files/*", "zone_name": "omonschool.uz"}],
+  "r2_buckets": [{"binding": "UPLOADS", "bucket_name": "omonschool-trening-uploads"}]
+}

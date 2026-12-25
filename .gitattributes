@@ -1,0 +1,3 @@
+# docker-entrypoint.sh Linux konteynerida ishlaydi: Windows'da ham qator oxiri LF bo'lib qolsin
+# (CRLF bo'lsa "#!/bin/sh\r" topilmaydi va konteyner ishga tushmaydi).
+*.sh text eol=lf
